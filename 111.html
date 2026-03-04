@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Social Scaffold | Eco-Pulse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --font-heading: "Playfair Display", serif;
+      --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --transition-fast: 0.25s ease-out;
+      --transition-med: 0.35s ease-out;
+
+      --radius-card: 18px;
+      --blur-card: 18px;
+
+      /* Light theme colors */
+      --bg-gradient: linear-gradient(to bottom, #ffffff 0%, #e5f1ff 40%, #c9e4ff 100%);
+      --text-main: #101827;
+      --text-muted: #4b5563;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(148, 163, 184, 0.4);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.15);
+      --chip-bg: rgba(15, 23, 42, 0.06);
+      --divider: rgba(148, 163, 184, 0.5);
+
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --input-border: rgba(148, 163, 184, 0.7);
+      --input-placeholder: #9ca3af;
+
+      --badge-bg: rgba(22, 163, 74, 0.08);
+      --badge-text: #15803d;
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: linear-gradient(to bottom, #020617 0%, #020617 25%, #020617 50%, #020617 75%, #020617 100%), radial-gradient(circle at top, #0b1b3a 0%, transparent 55%), radial-gradient(circle at bottom, #1e293b 0%, transparent 55%);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --card-bg: rgba(15, 23, 42, 0.78);
+      --card-border: rgba(30, 64, 175, 0.65);
+      --nav-bg: rgba(15, 23, 42, 0.94);
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --chip-bg: rgba(15, 23, 42, 0.8);
+      --divider: rgba(55, 65, 81, 0.85);
+
+      --input-bg: rgba(15, 23, 42, 0.96);
+      --input-border: rgba(75, 85, 99, 0.9);
+      --input-placeholder: #6b7280;
+
+      --badge-bg: rgba(45, 212, 191, 0.12);
+      --badge-text: #5eead4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 1.25rem 4rem;
+    }
+
+    /* NAVBAR */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      backdrop-filter: blur(22px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: conic-gradient(from 210deg, #2563eb, #22c55e, #06b6d4, #2563eb);
+      padding: 2px;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18), 0 12px 35px rgba(37, 99, 235, 0.5);
+    }
+
+    .brand-inner {
+      height: 100%;
+      width: 100%;
+      border-radius: 9px;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.9), transparent 50%), radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.4), transparent 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-top: 0.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-muted);
+      padding-bottom: 0.2rem;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #2563eb, #22c55e);
+      border-radius: 999px;
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Theme toggle */
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .toggle {
+      width: 46px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 2px;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .toggle-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #e5e7eb);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+      transform: translateX(0);
+      transition: transform var(--transition-fast);
+    }
+
+    [data-theme="dark"] .toggle-knob {
+      transform: translateX(20px);
+      background: radial-gradient(circle at 30% 20%, #0b1120, #020617);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-cta {
+        display: inline-flex;
+      }
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.25), transparent 60%);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.25);
+      transform: translateY(-1px);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 60%);
+    }
+
+    /* CARDS (glassmorphism) */
+    .card {
+      margin-top: 1.75rem;
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(var(--blur-card));
+      -webkit-backdrop-filter: blur(var(--blur-card));
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.2), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 2.25rem 2rem;
+      }
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-label-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #22c55e, #22c55e, #22d3ee);
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.15rem;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    /* HERO */
+    .hero {
+      margin-top: 1.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .hero-headline {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 3.1vw, 2.9rem);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-subheadline {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      max-width: 30rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      max-width: 28rem;
+    }
+
+    .hero-tagline span {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hero-metadata {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: var(--chip-bg);
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      font-size: 0.78rem;
+      margin-top: 1.4rem;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-badge {
+      align-self: flex-start;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .hero-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+    }
+
+    .hero-stat-card {
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      padding: 1.1rem 1rem;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 70%);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: 1.3fr 1.2fr;
+      gap: 1.25rem;
+    }
+
+    .hero-stat-value {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+    }
+
+    /* PROBLEM SECTION */
+    .section {
+      margin-top: 2rem;
+    }
+
+    .section-body {
+      margin-top: 0.9rem;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 44rem;
+    }
+
+    .section-body p + p {
+      margin-top: 0.75rem;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 900px) {
+      .features-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .feature-card {
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 1.1rem 1.05rem;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.2), transparent 65%);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    [data-theme="dark"] .feature-card {
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.32), transparent 70%);
+    }
+
+    .feature-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .feature-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .feature-body {
+      color: var(--text-muted);
+    }
+
+    /* TIMELINE / PROCESS */
+    .process-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .process-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        align-items: flex-start;
+      }
+    }
+
+    .process-list {
+      list-style: none;
+      border-left: 1px solid var(--divider);
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    .process-item {
+      position: relative;
+      padding-bottom: 0.9rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .process-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .process-marker {
+      position: absolute;
+      left: -1.5rem;
+      top: 0.15rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid #22c55e;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+    }
+
+    .process-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .process-copy {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .process-sidecard {
+      border-radius: 14px;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(34, 197, 94, 0.08));
+    }
+
+    [data-theme="dark"] .process-sidecard {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(34, 197, 94, 0.22));
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      margin-top: 1.2rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 800px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .testimonial-card {
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 1.1rem 1.05rem 1rem;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.2), transparent 65%);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    [data-theme="dark"] .testimonial-card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.26), transparent 70%);
+    }
+
+    .testimonial-quote {
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    .testimonial-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    /* ESTIMATOR / SHOP */
+    .estimator-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 880px) {
+      .estimator-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+        align-items: flex-start;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid .full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+    }
+
+    .field label {
+      font-weight: 500;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .field span.helper {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .input, .select {
+      border-radius: 999px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      padding: 0.6rem 0.9rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      appearance: none;
+    }
+
+    .input::placeholder {
+      color: var(--input-placeholder);
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4), 0 10px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper::after {
+      content: "▾";
+      position: absolute;
+      right: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      pointer-events: none;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      background: linear-gradient(135deg, #2563eb, #22c55e);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.6);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 45px rgba(37, 99, 235, 0.75);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.8);
+    }
+
+    .note {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Invoice panel */
+    .invoice {
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 1.15rem 1.05rem;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.16), transparent 70%), var(--chip-bg);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity var(--transition-med), transform var(--transition-med);
+      font-size: 0.9rem;
+    }
+
+    .invoice.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      gap: 1rem;
+    }
+
+    .invoice-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .invoice-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: conic-gradient(from 210deg, #2563eb, #22c55e, #06b6d4, #2563eb);
+      padding: 2px;
+    }
+
+    .invoice-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .invoice-brand {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .invoice-tag {
+      font-size: 0.70rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .invoice-badge {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.7rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .invoice-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-download {
+      border-radius: 999px;
+      border: 1px solid rgba(22, 163, 74, 0.8);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #f9fafb;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.5);
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, filter 0.2s ease-out;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.6);
+      filter: brightness(1.05);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.7);
+    }
+
+    .invoice-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 0.95rem;
+      margin: 0.35rem 0 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .invoice-meta-label {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.68rem;
+      margin-bottom: 0.08rem;
+    }
+
+    .invoice-meta-value {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .invoice-divider {
+      border: none;
+      border-top: 1px dashed var(--divider);
+      margin: 0.5rem 0 0.7rem;
+    }
+
+    .invoice-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .invoice-line span.label {
+      color: var(--text-muted);
+    }
+
+    .invoice-line span.value {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .invoice-total {
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .invoice-total-label {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .invoice-total-value {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+    }
+
+    .invoice-footnote {
+      margin-top: 0.55rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Currency converter inside invoice */
+    .currency-converter {
+      margin-top: 0.65rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--divider);
+      font-size: 0.82rem;
+    }
+
+    .currency-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .converter-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .select-compact {
+      max-width: 250px;
+      padding-block: 0.35rem;
+      font-size: 0.8rem;
+    }
+
+    .currency-output {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Print styles for PDF export */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+
+      header.nav,
+      main > section:not(#estimateSectionCard) {
+        display: none !important;
+      }
+
+      #estimateSectionCard {
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+
+      .estimator-grid > div:first-child {
+        display: none !important; /* hide the form, show only invoice */
+      }
+
+      .invoice {
+        box-shadow: none !important;
+        border: 1px solid #22c55e !important;
+        background: #f0fdf4 !important; /* soft green */
+        color: #022c22 !important;
+      }
+
+      .invoice-total-value,
+      .invoice-total-label {
+        color: #166534 !important;
+      }
+
+      .btn-download {
+        display: none !important; /* don't print the button itself */
+      }
+
+      #currencySelect {
+        display: none !important; /* show text, hide dropdown in PDF */
+      }
+    }
+
+    /* Small screen tweaks */
+    @media (max-width: 640px) {
+      .nav-inner {
+        padding-inline: 1rem;
+      }
+      main {
+        padding-inline: 1rem;
+      }
+      .hero-stat-card {
+        grid-template-columns: 1.1fr 1fr;
+      }
+      .invoice-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <div class="brand-inner">SS</div>
+        </div>
+        <div class="brand-text">
+          <h1>Social Scaffold</h1>
+          <span>Eco-Pulse Urban Envelope</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#features">Solution</a>
+        <a href="#process">Process</a>
+        <a href="#estimate">Estimate</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="toggle-wrapper">
+          <span>Light</span>
+          <button class="toggle" id="themeToggle" aria-label="Toggle dark mode" type="button">
+            <div class="toggle-knob"></div>
+          </button>
+          <span>Dark</span>
+        </div>
+        <button class="btn-outline nav-cta" type="button" onclick="document.getElementById('estimate').scrollIntoView({behavior: 'smooth'})">
+          Legacy Estimate
+          <span>↗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="card hero" id="top">
+      <div class="card-inner hero-grid">
+        <div>
+          <div class="section-label">
+            <span class="section-label-dot"></span>
+            Eco-Pulse · Urban Cooling Infrastructure
+          </div>
+          <h2 class="hero-headline">Eco-Pulse: Where Elegance Meets Functionality.</h2>
+          <p class="hero-subheadline">The Science of a Living City: Engineering the Impossible.</p>
+          <p class="hero-tagline">
+            <span>Realize Your Elysium.</span> Merging the beauty of Architecture with the genius of Engineering to transform the urban heartbeat.
+          </p>
+
+          <div class="hero-metadata">
+            <div class="hero-meta-item">
+              <span class="hero-meta-dot"></span>
+              Bio‑adaptive facades & flood‑swallowing streets.
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-dot"></span>
+              Designed for PPR blocks, transit corridors & legacy campuses.
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-badge">
+            <span></span>
+            SDG‑Aligned Climate Infrastructure
+          </div>
+
+          <div class="hero-stat-card">
+            <div>
+              <div class="hero-stat-value">12°C</div>
+              <div class="hero-stat-label">Passive Wall Cooling</div>
+              <p>
+                Bio‑Cryo Core™ skins liquefy under heat, absorbing latent energy and dropping envelope temperatures without consuming a single watt.
+              </p>
+            </div>
+            <div>
+              <div class="hero-stat-value">95%</div>
+              <div class="hero-stat-label">Void-Ratio Flood Capture</div>
+              <p>
+                Aero‑Pore™ Liquid Stone wells swallow flash floods, returning streets to children instead of storm sirens.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="card section" id="problem">
+      <div class="card-inner">
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Problem · Climate-Exposed Cities
+        </div>
+        <h2 class="section-title">The Disappearing Breeze.</h2>
+        <div class="section-body">
+          <p>
+            Children today walk through corridors that behave like <strong>"concrete ovens"</strong>—sun‑loaded walls, sealed asphalt and trapped exhaust turning school walks into survival drills. What should feel like a homecoming has become a sprint through heat.
+          </p>
+          <p>
+            When clouds finally break, the relief becomes another threat. Flash floods race down hardscaped arteries, pooling in car parks and stairwells. Every heavy rain carries a quiet anxiety: will the water rise again, and how quickly can we get our families upstairs?
+          </p>
+          <p>
+            Eco‑Pulse isn’t just urban planning. It is a protective skin for the city’s nervous system—an infrastructure language that restores breeze, drinks storms, and returns something rare to dense neighborhoods: peace of mind.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="card section" id="features">
+      <div class="card-inner">
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Solution · Eco-Pulse Technologies
+        </div>
+        <h2 class="section-title">A Living Envelope for the Urban Heartbeat.</h2>
+        <p class="section-subtitle">
+          Eco‑Pulse braids material science, biology and invisible sensing into one orchestrated system—cooling walls, swallowing floods and listening to every micro‑climate shift.
+        </p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-tag">Thermal · Bio-Cryo Core™</div>
+            <h3 class="feature-title">Bio-Cryo Core™ Thermal Skins</h3>
+            <p class="feature-body">
+              Plant‑based esters act as a <strong>"Thermal Battery"</strong>, liquefying at peak heat to absorb latent energy and drop wall temperatures by up to <strong>12°C</strong>—all without compressors, fans or grid dependency.
+            </p>
+            <p class="feature-body">
+              Facades become shaded reservoirs of comfort, turning once‑hostile walls into silent climate allies.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-tag">Hydrology · Aero-Pore™</div>
+            <h3 class="feature-title">Aero-Pore™ Liquid Stone</h3>
+            <p class="feature-body">
+              A high‑performance composite with a <strong>95% void‑ratio</strong>, engineered to swallow flash floods instead of shedding them. Pavements and plazas transition from sealed plates to breathing sponges.
+            </p>
+            <p class="feature-body">
+              Water is slowed, cradled and redirected—mimicking the breathability of living earth beneath the city’s crust.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-tag">Air · Hydra-Pulse™</div>
+            <h3 class="feature-title">Hydra-Pulse™ Biosorption Zones</h3>
+            <p class="feature-body">
+              Engineered soil media forms <strong>"living kidneys"</strong> for the city, quietly stripping pollutants from stormwater and oxygenating the air that rises around playgrounds, walkways and stalls.
+            </p>
+            <p class="feature-body">
+              Air is washed as it moves, letting residents feel the difference at the level of each breath.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-tag">Sensing · Omni-Pulse™</div>
+            <h3 class="feature-title">Omni-Pulse™ Neural Mesh</h3>
+            <p class="feature-body">
+              Invisible LoRa‑enabled synaptic sensors lace through Eco‑Pulse assets, feeding a Digital Twin AI that predicts floods, monitors heat spikes and simulates interventions before they happen.
+            </p>
+            <p class="feature-body">
+              Operators move from reacting to risks to orchestrating a calm, informed urban rhythm.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS / TIMELINE -->
+    <section class="card section" id="process">
+      <div class="card-inner">
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Process · LEGACY Rollout
+        </div>
+        <h2 class="section-title">2026 National Rollout: Become a Founding Partner.</h2>
+
+        <div class="process-grid">
+          <div>
+            <p class="section-subtitle">
+              Eco‑Pulse is not a one‑off installation; it is an evolving LEGACY spine for your asset portfolio, integrating SDG 13 into the bones of your buildings and streets.
+            </p>
+
+            <ol class="process-list">
+              <li class="process-item">
+                <span class="process-marker"></span>
+                <div class="process-title">1 · Apply to be a Pioneer.</div>
+                <p class="process-copy">
+                  Submit your precinct, campus or block for Eco‑Pulse pre‑feasibility. We prioritize estates with vulnerable communities and high heat‑stress exposure.
+                </p>
+              </li>
+              <li class="process-item">
+                <span class="process-marker"></span>
+                <div class="process-title">2 · Receive the Customized LEGACY Marker.</div>
+                <p class="process-copy">
+                  Your site is issued a <strong>"LEGACY" Marker</strong>—a physical and digital signature integrating SDG 13, climate‑risk baselines and targeted resilience outcomes.
+                </p>
+              </li>
+              <li class="process-item">
+                <span class="process-marker"></span>
+                <div class="process-title">3 · First-Priority Scalability.</div>
+                <p class="process-copy">
+                  Pioneers receive <strong>first‑priority deployment</strong> of Bio‑Cryo Core™ 2.0 surfaces, staged across high‑impact corridors and heat sinks.
+                </p>
+              </li>
+              <li class="process-item">
+                <span class="process-marker"></span>
+                <div class="process-title">4 · Direct 24/7 Climate-Risk Consulting.</div>
+                <p class="process-copy">
+                  A dedicated technical line plugs you directly into Eco‑Pulse climate engineers, translating sensor data and forecasts into on‑ground decisions.
+                </p>
+              </li>
+              <li class="process-item">
+                <span class="process-marker"></span>
+                <div class="process-title">5 · Warranty, Stewardship & Maintenance.</div>
+                <p class="process-copy">
+                  Up to <strong>2 years warranty</strong> with <strong>1 year free maintenance</strong>, ensuring your LEGACY Marker continues to protect lives, not just tick compliance boxes.
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="process-sidecard">
+            <strong>Founding Partner Covenant</strong>
+            <p style="margin-top: 0.4rem;">
+              Every Founding Partner receives a narrative impact brief that traces how their Eco‑Pulse deployment bends heat indices, captures storms and creates safer walkways for children and elders.
+            </p>
+            <p style="margin-top: 0.4rem;">
+              This is infrastructure that tells a story: one of courage, foresight and a city that chooses stewardship over spectacle.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="card section" id="testimonials">
+      <div class="card-inner">
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Proof · Voices on the Ground
+        </div>
+        <h2 class="section-title">Cooling Corridors, Living Legacies.</h2>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "Before Eco‑Pulse, my block felt like a concrete oven. By noon, the corridors burned our feet and the children would rush indoors just to escape the heat."
+            </p>
+            <p class="testimonial-quote">
+              "After the Bio‑Cryo skins and Hydra‑Pulse zones went in, you can actually feel the difference. The walls are cooler, the air is softer—and for the first time in years, my grandchildren play outside in the late afternoon."
+            </p>
+            <div class="testimonial-meta">
+              Puan Salmah · PPR Seri Pantai Resident
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-quote">
+              "As a developer, I used to think legacy was about skylines and glossy brochures. Eco‑Pulse reframed legacy as something far quieter: streets that don’t flood, balconies that don’t scorch, families who feel safe in storms."
+            </p>
+            <p class="testimonial-quote">
+              "Embedding Eco‑Pulse into our portfolio isn’t just ESG—it’s building a climate‑literate lineage for the next generation of city‑makers."
+            </p>
+            <div class="testimonial-meta">
+              Dato' Ir. Teoh · Visionary Developer
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTIMATOR / SHOP -->
+    <section class="card section" id="estimateSectionCard">
+      <div class="card-inner" id="estimate">
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Configure · Project Estimate
+        </div>
+        <h2 class="section-title">Build Your Legacy: Get a Project Estimate.</h2>
+        <p class="section-subtitle">
+          Outline your vision below and Eco‑Pulse will return a live estimate blending design, engineering and long‑term stewardship.
+        </p>
+
+        <div class="estimator-grid">
+          <!-- Form -->
+          <div>
+            <form id="estimateForm" autocomplete="off" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="clientName">
+                    Client Name
+                    <span class="helper">Person or organization responsible for commissioning Eco‑Pulse.</span>
+                  </label>
+                  <input
+                    id="clientName"
+                    name="clientName"
+                    class="input"
+                    type="text"
+                    placeholder="e.g., Seri Pantai Residents Association"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="projectType">
+                    Eco‑Pulse Product
+                    <span class="helper">Choose which Eco‑Pulse system you’re estimating.</span>
+                  </label>
+                  <div class="select-wrapper">
+                    <select id="projectType" name="projectType" class="select" required>
+                      <option value="" disabled selected>Select Eco‑Pulse product</option>
+                      <option value="biocryo">Thermal · Bio-Cryo Core™</option>
+                      <option value="aeropore">Hydrology · Aero-Pore™</option>
+                      <option value="hydrapulse">Air · Hydra-Pulse™</option>
+                      <option value="omnipulse">Sensing · Omni-Pulse™</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="squareFootage">
+                    Total Square Footage (sq ft)
+                    <span class="helper">Include all actively cooled or flood‑managed zones.</span>
+                  </label>
+                  <input
+                    id="squareFootage"
+                    name="squareFootage"
+                    class="input"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="e.g., 12,000"
+                    required
+                  />
+                </div>
+
+                <div class="field full">
+                  <button type="button" id="generateInvoice" class="btn-primary">
+                    Generate Invoice / Estimate
+                    <span>↳</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="note">
+                This is an indicative pre‑investment estimate. Final fees will be refined after detailed site diagnostics, structural reviews and climate‑risk modelling.
+              </p>
+            </form>
+          </div>
+
+          <!-- Invoice -->
+          <aside class="invoice" id="invoice">
+            <div class="invoice-header">
+              <div class="invoice-logo">
+                <div class="invoice-mark">
+                  <div class="invoice-mark-inner">SS</div>
+                </div>
+                <div>
+                  <div class="invoice-brand">Social Scaffold · Eco-Pulse</div>
+                  <div class="invoice-tag">Climate Infrastructure Estimate</div>
+                </div>
+              </div>
+
+              <div class="invoice-header-actions">
+                <span class="invoice-badge">LEGACY · Draft</span>
+                <button type="button" class="btn-download" id="downloadPdf">
+                  Download PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="invoice-meta-grid">
+              <div>
+                <div class="invoice-meta-label">Client</div>
+                <div class="invoice-meta-value" id="invoiceClient">—</div>
+              </div>
+              <div>
+                <div class="invoice-meta-label">Product</div>
+                <div class="invoice-meta-value" id="invoiceProjectType">—</div>
+              </div>
+              <div>
+                <div class="invoice-meta-label">Square Footage</div>
+                <div class="invoice-meta-value" id="invoiceSqft">—</div>
+              </div>
+              <div>
+                <div class="invoice-meta-label">Rate / sq ft</div>
+                <div class="invoice-meta-value" id="invoiceRate">—</div>
+              </div>
+            </div>
+
+            <hr class="invoice-divider" />
+
+            <div class="invoice-line">
+              <span class="label">Base Installation & Integration Fee</span>
+              <span class="value" id="invoiceBase">—</span>
+            </div>
+            <div class="invoice-line">
+              <span class="label">Subtotal (Area × Rate)</span>
+              <span class="value" id="invoiceSubtotal">—</span>
+            </div>
+
+            <div class="invoice-total">
+              <span class="invoice-total-label">Estimated Total Investment</span>
+              <span class="invoice-total-value" id="invoiceTotal">—</span>
+            </div>
+
+            <div class="currency-converter">
+              <div class="currency-row">
+                <span class="converter-label">Display currency</span>
+                <select id="currencySelect" class="select select-compact">
+                  <option value="USD">USD · United States</option>
+                  <option value="EUR">EUR · Eurozone</option>
+                  <option value="GBP">GBP · United Kingdom</option>
+                  <option value="JPY">JPY · Japan</option>
+                  <option value="SGD">SGD · Singapore</option>
+                  <option value="MYR" selected>MYR · Malaysia</option>
+                  <option value="AUD">AUD · Australia</option>
+                  <option value="CAD">CAD · Canada</option>
+                  <option value="CHF">CHF · Switzerland</option>
+                  <option value="CNY">CNY · China</option>
+                  <option value="INR">INR · India</option>
+                  <option value="IDR">IDR · Indonesia</option>
+                  <option value="THB">THB · Thailand</option>
+                  <option value="SAR">SAR · Saudi Arabia</option>
+                  <option value="AED">AED · United Arab Emirates</option>
+                </select>
+              </div>
+              <div class="currency-output" id="currencyOutput">
+                ≈ Generate an estimate to see conversions.
+              </div>
+            </div>
+
+            <p class="invoice-footnote">
+              Includes concept integration, core Eco‑Pulse technologies and commissioning within standard urban conditions. Excludes extraordinary structural upgrades, heritage constraints and cross‑border logistics.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem("social-scaffold-theme", theme);
+        } catch (_) {}
+      }
+
+      function getStoredTheme() {
+        try {
+          return localStorage.getItem("social-scaffold-theme");
+        } catch (_) {
+          return null;
+        }
+      }
+
+      // Initialize theme
+      const storedTheme = getStoredTheme();
+      if (storedTheme === "dark" || storedTheme === "light") {
+        setTheme(storedTheme);
+      } else {
+        setTheme("light");
+      }
+
+      toggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
+        setTheme(next);
+      });
+    })();
+
+    // Estimator logic
+    (function () {
+      const form = document.getElementById("estimateForm");
+      const generateBtn = document.getElementById("generateInvoice");
+      const invoice = document.getElementById("invoice");
+
+      const clientField = document.getElementById("clientName");
+      const typeField = document.getElementById("projectType");
+      const sqftField = document.getElementById("squareFootage");
+
+      const invoiceClient = document.getElementById("invoiceClient");
+      const invoiceProjectType = document.getElementById("invoiceProjectType");
+      const invoiceSqft = document.getElementById("invoiceSqft");
+      const invoiceRate = document.getElementById("invoiceRate");
+      const invoiceBase = document.getElementById("invoiceBase");
+      const invoiceSubtotal = document.getElementById("invoiceSubtotal");
+      const invoiceTotal = document.getElementById("invoiceTotal");
+      const downloadPdfBtn = document.getElementById("downloadPdf");
+
+      const currencySelect = document.getElementById("currencySelect");
+      const currencyOutput = document.getElementById("currencyOutput");
+      let lastTotalUsd = 0;
+
+      // Pricing configuration (USD) per Eco-Pulse product
+      const PRICING = {
+        biocryo: {
+          label: "Bio-Cryo Core\u2122 Thermal Skins",
+          rate: 65,
+          baseFee: 6500
+        },
+        aeropore: {
+          label: "Aero-Pore\u2122 Liquid Stone",
+          rate: 45,
+          baseFee: 4500
+        },
+        hydrapulse: {
+          label: "Hydra-Pulse\u2122 Biosorption Zones",
+          rate: 45,
+          baseFee: 4500
+        },
+        omnipulse: {
+          label: "Omni-Pulse\u2122 Neural Mesh",
+          rate: 45,
+          baseFee: 4500
+        }
+      };
+
+      // Approximate FX rates relative to 1 USD
+      const CURRENCY_RATES = {
+        USD: 1,
+        EUR: 0.92,
+        GBP: 0.78,
+        JPY: 150,
+        SGD: 1.34,
+        MYR: 4.70,
+        AUD: 1.52,
+        CAD: 1.36,
+        CHF: 0.89,
+        CNY: 7.10,
+        INR: 83.0,
+        IDR: 15500,
+        THB: 36.0,
+        SAR: 3.75,
+        AED: 3.67
+      };
+
+      function formatCurrency(value) {
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }).format(value);
+      }
+
+      function sanitizeNumber(value) {
+        if (typeof value === "string") {
+          value = value.replace(/,/g, "");
+        }
+        const parsed = parseFloat(value);
+        return isNaN(parsed) ? NaN : parsed;
+      }
+
+      function updateCurrencyDisplay() {
+        if (!currencySelect || !currencyOutput) return;
+
+        if (!lastTotalUsd || lastTotalUsd <= 0) {
+          currencyOutput.textContent = "≈ Generate an estimate to see conversions.";
+          return;
+        }
+
+        const code = currencySelect.value || "MYR";
+        const rate = CURRENCY_RATES[code] || 1;
+        const converted = lastTotalUsd * rate;
+
+        const formatted = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: code,
+          maximumFractionDigits: (code === "JPY" || code === "IDR") ? 0 : 2
+        }).format(converted);
+
+        currencyOutput.textContent = "≈ " + formatted + " (" + code + ")";
+      }
+
+      function validate() {
+        const client = clientField.value.trim();
+        const type = typeField.value;
+        const sqft = sanitizeNumber(sqftField.value);
+
+        if (!client) {
+          alert("Please enter the Client Name.");
+          clientField.focus();
+          return null;
+        }
+        if (!type || !PRICING[type]) {
+          alert("Please select a valid Eco‑Pulse product.");
+          typeField.focus();
+          return null;
+        }
+        if (!sqft || sqft <= 0) {
+          alert("Please enter a positive Square Footage value.");
+          sqftField.focus();
+          return null;
+        }
+
+        return { client, type, sqft };
+      }
+
+      function generate() {
+        const values = validate();
+        if (!values) return;
+
+        const { client, type, sqft } = values;
+        const config = PRICING[type];
+
+        const areaSubtotal = sqft * config.rate;
+        const total = config.baseFee + areaSubtotal;
+
+        // Populate invoice fields
+        invoiceClient.textContent = client;
+        invoiceProjectType.textContent = config.label;
+        invoiceSqft.textContent = sqft.toLocaleString("en-US") + " sq ft";
+        invoiceRate.textContent = formatCurrency(config.rate) + " / sq ft";
+        invoiceBase.textContent = formatCurrency(config.baseFee);
+        invoiceSubtotal.textContent = formatCurrency(areaSubtotal);
+        invoiceTotal.textContent = formatCurrency(total);
+
+        // Track total in USD for converter
+        lastTotalUsd = total;
+        updateCurrencyDisplay();
+
+        // Reveal invoice
+        invoice.classList.add("visible");
+
+        // Ensure invoice is in view on small screens
+        const rect = invoice.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.bottom > viewportHeight) {
+          invoice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      generateBtn.addEventListener("click", generate);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        generate();
+      });
+
+      if (currencySelect) {
+        currencySelect.addEventListener("change", updateCurrencyDisplay);
+      }
+
+      if (downloadPdfBtn) {
+        downloadPdfBtn.addEventListener("click", function () {
+          if (!invoice.classList.contains("visible")) {
+            generate();
+          }
+          setTimeout(function () {
+            window.print();
+          }, 100);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
